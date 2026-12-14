@@ -1,0 +1,40 @@
+{
+	"manifest_version": 3,
+	"name": "NotebookLM to Obsidian",
+	"version": "2.1.0",
+	"description": "Send Google NotebookLM chat answers, Studio notes, Study Guides, and selections directly to your Obsidian NotebookLM Importer plugin.",
+	"permissions": [
+		"activeTab",
+		"storage",
+		"clipboardRead",
+		"contextMenus"
+	],
+	"host_permissions": [
+		"http://127.0.0.1/*",
+		"http://localhost/*",
+		"https://notebooklm.google.com/*"
+	],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"action": {
+		"default_popup": "popup.html",
+		"default_title": "NotebookLM to Obsidian"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://notebooklm.google.com/*"],
+			"js": ["content.js"],
+			"css": ["content.css"],
+			"run_at": "document_idle"
+		}
+	],
+	"commands": {
+		"send-to-obsidian": {
+			"suggested_key": {
+				"default": "Alt+Shift+O"
+			},
+			"description": "Send active NotebookLM selection or note to Obsidian"
+		}
+	}
+}

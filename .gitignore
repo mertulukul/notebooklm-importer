@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Obsidian local plugin settings & secrets (contains Bearer auth token)
+data.json
+
+# Environment & Logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

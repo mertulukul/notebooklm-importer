@@ -1,0 +1,548 @@
+/* NotebookLM Importer v2.0 Modal, Dry-Run Preview, Notice & Settings Styles */
+
+.notebooklm-modal {
+	width: 860px;
+	max-width: 94vw;
+}
+
+.notebooklm-modal-header {
+	margin-top: 0;
+	margin-bottom: 6px;
+}
+
+.notebooklm-modal-description {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	margin-top: 0;
+	margin-bottom: 12px;
+	line-height: 1.45;
+}
+
+/* Prompt Copy Bar */
+.notebooklm-prompt-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	margin-bottom: 12px;
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+}
+
+.notebooklm-prompt-bar-label {
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	white-space: nowrap;
+}
+
+.notebooklm-prompt-select {
+	flex: 1;
+	min-width: 180px;
+}
+
+.notebooklm-lang-toggle {
+	display: inline-flex;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	overflow: hidden;
+}
+
+.notebooklm-lang-btn {
+	border: none;
+	border-radius: 0;
+	padding: 4px 9px;
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.notebooklm-lang-btn.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+/* Configuration Grid */
+.notebooklm-config-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 14px;
+	margin-bottom: 12px;
+}
+
+.notebooklm-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.notebooklm-field label {
+	font-weight: 600;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.notebooklm-field input[type="text"],
+.notebooklm-field select {
+	width: 100%;
+}
+
+.notebooklm-inline-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 12px;
+	font-size: var(--font-ui-small);
+}
+
+.notebooklm-checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	color: var(--text-normal);
+}
+
+/* Textarea Section */
+.notebooklm-textarea-wrapper {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 14px;
+}
+
+.notebooklm-textarea-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.notebooklm-textarea-label {
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+}
+
+.notebooklm-textarea-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.notebooklm-textarea {
+	width: 100%;
+	min-height: 170px;
+	max-height: 360px;
+	resize: vertical;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+	line-height: 1.45;
+	padding: 10px 12px;
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+}
+
+.notebooklm-textarea:focus {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+	outline: none;
+}
+
+/* Dry-Run Preview Section */
+.notebooklm-preview-section {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	padding: 10px 12px;
+	margin-bottom: 14px;
+}
+
+.notebooklm-preview-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.notebooklm-preview-title {
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.notebooklm-preview-controls {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.notebooklm-preview-empty {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	padding: 10px 4px;
+	text-align: center;
+}
+
+.notebooklm-preview-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 300px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.notebooklm-preview-card {
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	padding: 8px 10px;
+	transition: opacity 0.15s ease;
+}
+
+.notebooklm-preview-card.is-deselected {
+	opacity: 0.55;
+}
+
+.notebooklm-preview-card-top {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.notebooklm-preview-title-input {
+	flex: 1;
+	min-width: 140px;
+	font-weight: 600;
+	font-size: var(--font-ui-small);
+}
+
+.notebooklm-preview-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	margin-bottom: 6px;
+}
+
+.notebooklm-meta-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 6px;
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.notebooklm-preview-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.notebooklm-mini-btn {
+	font-size: var(--font-ui-smaller);
+	padding: 2px 8px;
+	height: auto;
+	line-height: 1.4;
+}
+
+.notebooklm-preview-body {
+	margin-top: 8px;
+	padding: 8px 10px;
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 180px;
+	overflow-y: auto;
+	color: var(--text-normal);
+}
+
+.notebooklm-split-picker {
+	margin-top: 8px;
+	padding: 8px;
+	border-radius: var(--radius-s);
+	background-color: var(--background-secondary);
+	border: 1px dashed var(--interactive-accent);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--font-ui-smaller);
+}
+
+.notebooklm-split-picker select {
+	flex: 1;
+	min-width: 200px;
+}
+
+/* Status & Collision Badges */
+.nlm-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.nlm-badge-new {
+	background-color: rgba(46, 160, 67, 0.16);
+	color: var(--color-green, #2ea043);
+}
+
+.nlm-badge-unchanged,
+.nlm-badge-skip {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-muted);
+}
+
+.nlm-badge-safe-update {
+	background-color: rgba(56, 139, 253, 0.16);
+	color: var(--color-blue, #388bfd);
+}
+
+.nlm-badge-user-edited,
+.nlm-badge-overwrite {
+	background-color: rgba(210, 153, 34, 0.2);
+	color: var(--color-orange, #d29922);
+}
+
+.nlm-badge-rename {
+	background-color: rgba(163, 113, 247, 0.16);
+	color: var(--color-purple, #a371f7);
+}
+
+.nlm-badge-confidence-high {
+	background-color: rgba(46, 160, 67, 0.16);
+	color: var(--color-green, #2ea043);
+}
+
+.nlm-badge-confidence-medium {
+	background-color: rgba(210, 153, 34, 0.2);
+	color: var(--color-orange, #d29922);
+}
+
+.nlm-badge-confidence-low {
+	background-color: rgba(248, 81, 73, 0.16);
+	color: var(--color-red, #f85149);
+}
+
+/* Footer */
+.notebooklm-modal-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.notebooklm-modal-footer-left {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.notebooklm-modal-footer-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Clickable Open MOC Notice */
+.notebooklm-notice-row {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.notebooklm-notice-link {
+	align-self: flex-start;
+	padding: 3px 9px;
+	font-size: var(--font-ui-smaller);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+/* Settings Tab Helpers */
+.notebooklm-settings-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.notebooklm-settings-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	display: inline-block;
+	background-color: var(--text-muted);
+}
+
+.notebooklm-settings-dot.is-running {
+	background-color: var(--color-green, #2ea043);
+}
+
+.notebooklm-token-input {
+	font-family: var(--font-monospace);
+	width: 240px;
+}
+
+.notebooklm-vocab-toggle {
+	font-size: var(--font-ui-smaller);
+	white-space: nowrap;
+}
+
+/* Bundle for NotebookLM Modal */
+.notebooklm-bundle-tabs {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.notebooklm-bundle-tab {
+	flex: 1;
+	padding: 6px 10px;
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-secondary);
+	color: var(--text-muted);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.notebooklm-bundle-tab.is-active {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.notebooklm-bundle-cap-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.notebooklm-bundle-cap-row input {
+	flex: 1;
+}
+
+.notebooklm-progress-wrap {
+	margin: 10px 0;
+}
+
+.notebooklm-progress-label {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	margin-bottom: 4px;
+}
+
+.notebooklm-progress-track {
+	width: 100%;
+	height: 8px;
+	border-radius: 999px;
+	background-color: var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.notebooklm-progress-fill {
+	height: 100%;
+	border-radius: 999px;
+	transition: width 0.2s ease;
+}
+
+.notebooklm-progress-fill.is-ok {
+	background-color: var(--color-green, #2ea043);
+}
+
+.notebooklm-progress-fill.is-warn {
+	background-color: var(--color-orange, #d29922);
+}
+
+.notebooklm-progress-fill.is-chunked {
+	background-color: var(--color-blue, #388bfd);
+}
+
+.notebooklm-bundle-part-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0;
+	font-size: var(--font-ui-small);
+}
+
+.notebooklm-bundle-part-row select {
+	flex: 1;
+}
+
+.notebooklm-bundle-files {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+/* Companion Extension Guide in Settings */
+.notebooklm-ext-guide {
+	margin-top: 12px;
+	padding: 10px 14px;
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	font-size: var(--font-ui-small);
+	line-height: 1.5;
+}
+
+.notebooklm-ext-guide ol {
+	margin: 6px 0 0 18px;
+	padding: 0;
+}
+
+.notebooklm-ext-guide li {
+	margin-bottom: 4px;
+}
+
+@media (max-width: 680px) {
+	.notebooklm-config-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.notebooklm-modal-footer {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.notebooklm-modal-footer-right {
+		justify-content: flex-end;
+	}
+}

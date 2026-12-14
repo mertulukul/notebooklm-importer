@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>NotebookLM to Obsidian</title>
+	<style>
+		:root {
+			--bg: #13141f;
+			--card: #1c1e2e;
+			--border: #2e324a;
+			--text: #eef2ff;
+			--muted: #94a3b8;
+			--accent: #7c3aed;
+			--accent-hover: #6d28d9;
+			--ok: #10b981;
+			--warn: #f59e0b;
+			--err: #ef4444;
+		}
+		* {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			padding: 14px;
+			width: 330px;
+			background: var(--bg);
+			color: var(--text);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			font-size: 13px;
+		}
+		.header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 12px;
+		}
+		.header h1 {
+			margin: 0;
+			font-size: 15px;
+			font-weight: 700;
+		}
+		.badge {
+			font-size: 11px;
+			padding: 3px 8px;
+			border-radius: 999px;
+			background: var(--card);
+			border: 1px solid var(--border);
+			color: var(--muted);
+		}
+		.badge.ok {
+			color: #a7f3d0;
+			border-color: var(--ok);
+			background: rgba(16, 185, 129, 0.14);
+		}
+		.badge.warn {
+			color: #fde68a;
+			border-color: var(--warn);
+			background: rgba(245, 158, 11, 0.14);
+		}
+		.badge.err {
+			color: #fecaca;
+			border-color: var(--err);
+			background: rgba(239, 68, 68, 0.14);
+		}
+		.field {
+			margin-bottom: 10px;
+		}
+		.field label {
+			display: block;
+			margin-bottom: 4px;
+			color: var(--muted);
+			font-size: 12px;
+		}
+		.field input,
+		.field select {
+			width: 100%;
+			padding: 7px 9px;
+			border-radius: 7px;
+			border: 1px solid var(--border);
+			background: var(--card);
+			color: var(--text);
+			font-size: 13px;
+		}
+		.row-2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+		}
+		.token-row {
+			display: flex;
+			gap: 6px;
+		}
+		.token-row input {
+			flex: 1;
+		}
+		.btn-mini {
+			padding: 0 9px;
+			border-radius: 7px;
+			border: 1px solid var(--border);
+			background: var(--card);
+			color: var(--muted);
+			cursor: pointer;
+			font-size: 12px;
+		}
+		.btn-mini:hover {
+			color: var(--text);
+		}
+		.actions {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+			margin-top: 12px;
+		}
+		button.btn {
+			padding: 8px 10px;
+			border-radius: 8px;
+			border: 1px solid var(--border);
+			background: var(--card);
+			color: var(--text);
+			font-weight: 600;
+			font-size: 12px;
+			cursor: pointer;
+		}
+		button.btn:hover {
+			border-color: #4f46e5;
+		}
+		button.btn-primary {
+			grid-column: 1 / -1;
+			background: var(--accent);
+			border-color: var(--accent);
+			color: #ffffff;
+			font-size: 13px;
+			padding: 10px 12px;
+		}
+		button.btn-primary:hover {
+			background: var(--accent-hover);
+		}
+		#statusBox {
+			margin-top: 10px;
+			padding: 8px 10px;
+			border-radius: 7px;
+			background: var(--card);
+			border: 1px solid var(--border);
+			font-size: 12px;
+			color: var(--muted);
+			min-height: 34px;
+			line-height: 1.4;
+			word-break: break-word;
+		}
+		#statusBox.ok {
+			border-color: var(--ok);
+			color: #a7f3d0;
+		}
+		#statusBox.warn {
+			border-color: var(--warn);
+			color: #fde68a;
+		}
+		#statusBox.err {
+			border-color: var(--err);
+			color: #fecaca;
+		}
+	</style>
+</head>
+<body>
+	<div class="header">
+		<h1>NotebookLM &rarr; Obsidian</h1>
+		<span id="connBadge" class="badge">Idle</span>
+	</div>
+
+	<div class="row-2">
+		<div class="field">
+			<label for="portInput">Port</label>
+			<input id="portInput" type="number" min="1024" max="65535" value="27124" />
+		</div>
+		<div class="field">
+			<label for="importModeSelect">Import Mode</label>
+			<select id="importModeSelect">
+				<option value="auto">Auto (Silent if confident)</option>
+				<option value="preview">Always Preview</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="field">
+		<label for="tokenInput">Bearer Auth Token</label>
+		<div class="token-row">
+			<input id="tokenInput" type="password" placeholder="Paste token from Obsidian settings" />
+			<button id="toggleTokenBtn" type="button" class="btn-mini" title="Show/Hide">Show</button>
+		</div>
+	</div>
+
+	<div class="row-2">
+		<div class="field">
+			<label for="splitModeSelect">Split Mode</label>
+			<select id="splitModeSelect">
+				<option value="auto">Auto Detect</option>
+				<option value="sentinel">===NOTE=== Sentinel</option>
+				<option value="heading">Smart Headings</option>
+				<option value="briefing">Briefing Doc</option>
+				<option value="study_guide">Study Guide</option>
+				<option value="faq">FAQ / SSS</option>
+				<option value="timeline">Timeline</option>
+				<option value="chat">Chat Q&amp;A</option>
+				<option value="delimiter">Legacy ---</option>
+			</select>
+		</div>
+		<div class="field">
+			<label for="folderInput">Target Folder (optional)</label>
+			<input id="folderInput" type="text" placeholder="Obsidian default" />
+		</div>
+	</div>
+
+	<div class="actions">
+		<button id="saveBtn" type="button" class="btn">Save Settings</button>
+		<button id="testBtn" type="button" class="btn">Test Connection</button>
+		<button id="sendNowBtn" type="button" class="btn btn-primary">Send Selection / Clipboard Now</button>
+	</div>
+
+	<div id="statusBox">Configure port &amp; Bearer token from Obsidian &rarr; NotebookLM Importer settings.</div>
+
+	<script src="popup.js"></script>
+</body>
+</html>

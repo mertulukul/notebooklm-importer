@@ -1,0 +1,10 @@
+{
+	"id": "notebooklm-importer",
+	"name": "NotebookLM Importer",
+	"version": "2.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Two-way NotebookLM & Obsidian workflow: direct Chrome/Edge extension, localhost HTTP, drop-folder & HTML/KaTeX clipboard ingestion; bilingual EN+TR presets (Briefing, Study Guide, FAQ, Timeline, Chat); Vault-Aware Linking, Living MOCs, and Bundle Exporter.",
+	"author": "NotebookLM Importer",
+	"authorUrl": "",
+	"isDesktopOnly": false
+}
